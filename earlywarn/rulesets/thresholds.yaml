@@ -1,0 +1,488 @@
+MEWS:
+  threshold: 5
+  max: 14
+  systolic_bp: &mews_systolic_bp
+    max_score: 3
+    ranges:
+      - {range: [1, 70], score: 3}
+      - {range: [71, 80], score: 2}
+      - {range: [81, 100], score: 1}
+      - {range: [101, 199], score: 0}
+      - {range: [200, 999], score: 2}
+  heart_rate: &mews_heart_rate
+    max_score: 3
+    ranges:
+      - {range: [1, 40], score: 2}
+      - {range: [41, 50], score: 1}
+      - {range: [51, 100], score: 0}
+      - {range: [101, 110], score: 1}
+      - {range: [111, 129], score: 2}
+      - {range: [130, 999], score: 3}
+  respiratory_rate: &mews_respiratory_rate
+    max_score: 3
+    ranges:
+      - {range: [1, 8], score: 2}
+      - {range: [9, 14], score: 0}
+      - {range: [15, 20], score: 1}
+      - {range: [21, 29], score: 2}
+      - {range: [30, 999], score: 3}
+  temperature: &mews_temperature
+    max_score: 2
+    ranges:
+      - {range: [1, 35], score: 2}
+      - {range: [35, 38.4], score: 0}
+      - {range: [38.5, 999], score: 2}
+  avpu:
+    max_score: 3
+    ranges:
+      - {range: "alert", score: 0}
+      - {range: "voice", score: 1}
+      - {range: "pain", score: 2}
+      - {range: "unresponsive", score: 3}
+
+MEWS_gcs: # MEWS for cohorts charting GCS instead of AVPU. aka GMEWS: https://pmc.ncbi.nlm.nih.gov/articles/PMC3901724/pdf/pone.0087073.pdf
+  threshold: 5
+  max: 14
+  systolic_bp: *mews_systolic_bp
+  heart_rate: *mews_heart_rate
+  respiratory_rate: *mews_respiratory_rate
+  temperature: *mews_temperature
+  gcs: # MEWS scores GCS differently from the NEWS family, so no shared anchor.
+    max_score: 3
+    ranges:
+      - {range: [0,8], score: 3}
+      - {range: [9,11], score: 2}
+      - {range: [12,16], score: 0}
+
+
+
+ViEWS: # Prytherch et al.
+  threshold: 3 # Kellet et al. (four risk groups: 0-2, 3-6, 7-10, >=11)
+  max: 21
+  systolic_bp:
+    max_score: 3
+    ranges:
+      - {range: [1, 90], score: 3}
+      - {range: [91, 100], score: 2}
+      - {range: [101, 110], score: 1}
+      - {range: [111, 249], score: 0}
+      - {range: [250, 999], score: 1}
+  heart_rate:
+    max_score: 3
+    ranges:
+      - {range: [1, 40], score: 2}
+      - {range: [41, 50], score: 1}
+      - {range: [51, 90], score: 0}
+      - {range: [91, 110], score: 1}
+      - {range: [111, 130], score: 2}
+      - {range: [131, 999], score: 3}
+  respiratory_rate:
+    max_score: 3
+    ranges:
+      - {range: [1, 8], score: 3}
+      - {range: [9, 11], score: 1}
+      - {range: [12, 20], score: 0}
+      - {range: [21, 24], score: 2}
+      - {range: [25, 999], score: 3}
+  temperature:
+    max_score: 3
+    ranges:
+      - {range: [1, 35.0], score: 3}
+      - {range: [35.1, 36.0], score: 1}
+      - {range: [36.1, 38.0], score: 0}
+      - {range: [38.1, 39.0], score: 1}
+      - {range: [39.1, 999], score: 2}
+  oxygen_saturation:
+    max_score: 3
+    ranges:
+      - {range: [0.01, 91.99], score: 3}
+      - {range: [92.0, 93.99], score: 2}
+      - {range: [94.0, 95.99], score: 1}
+      - {range: [96.0, 100.0], score: 0}
+  inspired_o2:
+    max_score: 3
+    ranges:
+      - {range: [1, 1], score: 3}
+      - {range: [0, 0], score: 0}
+  avpu:
+    max_score: 3
+    ranges:
+      - {range: "alert", score: 0}
+      - {range: "voice", score: 3}
+      - {range: "pain", score: 3}
+      - {range: "unresponsive", score: 3}
+
+NEWS: # Holland et al.
+  threshold: 5 # Gardner-Thorpe et al.
+  max: 18
+  respiratory_rate: &news_respiratory_rate
+    max_score: 3
+    ranges:
+      - {range: [1, 8], score: 3}
+      - {range: [9, 11], score: 1}
+      - {range: [12, 20], score: 0}
+      - {range: [21, 24], score: 2}
+      - {range: [25, 999], score: 3}
+  oxygen_saturation: &news_oxygen_saturation
+    max_score: 3
+    ranges:
+      - {range: [0.01, 91.99], score: 3}
+      - {range: [92.0, 93.99], score: 2}
+      - {range: [94.0, 95.99], score: 1}
+      - {range: [96.0, 100.0], score: 0}
+  systolic_bp: &news_systolic_bp
+    max_score: 3
+    ranges:
+      - {range: [1, 90], score: 3}
+      - {range: [91, 100], score: 2}
+      - {range: [101, 110], score: 1}
+      - {range: [111, 219], score: 0}
+      - {range: [220, 999], score: 3}
+  heart_rate: &news_heart_rate
+    max_score: 3
+    ranges:
+      - {range: [1, 40], score: 3}
+      - {range: [41, 50], score: 1}
+      - {range: [51, 90], score: 0}
+      - {range: [91, 110], score: 1}
+      - {range: [111, 130], score: 2}
+      - {range: [131, 999], score: 3}
+  temperature: &news_temperature
+    max_score: 3
+    ranges:
+      - {range: [1, 35.0], score: 3}
+      - {range: [35.1, 36.0], score: 1}
+      - {range: [36.1, 38.0], score: 0}
+      - {range: [38.1, 39.0], score: 1}
+      - {range: [39.1, 999], score: 2}
+  avpu:
+    max_score: 3
+    ranges:
+      - {range: "alert", score: 0}
+      - {range: "voice", score: 3}
+      - {range: "pain", score: 3}
+      - {range: "unresponsive", score: 3}
+
+NEWS_gcs: # NEWS for cohorts charting GCS instead of AVPU. https://pubmed.ncbi.nlm.nih.gov/38551135/ suggest: If AVPU missing, infer AVPU from GCS. Suggested mapping: https://pmc.ncbi.nlm.nih.gov/articles/PMC3901724/
+  threshold: 5
+  max: 18
+  respiratory_rate: *news_respiratory_rate
+  oxygen_saturation: *news_oxygen_saturation
+  systolic_bp: *news_systolic_bp
+  heart_rate: *news_heart_rate
+  temperature: *news_temperature
+  gcs: &news_gcs
+    max_score: 3
+    ranges:
+      - {range: [15,15], score: 0}
+      - {range: [14,14], score: 1}
+      - {range: [9,13], score: 2}
+      - {range: [0,8], score: 3}
+
+# NEWS2 comes in four variants. Pick the one matching your cohort:
+#   consciousness : NEWS2, NEWS2_scale2          chart AVPU/ACVPU
+#                   NEWS2_gcs, NEWS2_scale2_gcs  chart GCS
+#   oxygen scale  : NEWS2, NEWS2_gcs             use Scale 1
+#                   NEWS2_scale2, NEWS2_scale2_gcs use Scale 2
+# Scale 2 is for patients with hypercapnic respiratory failure (e.g. COPD) whose
+# target saturation is 88-92%. Prefilter your cohort and score each group separately.
+NEWS2:
+  threshold: 5 # Gardner-Thorpe et al.
+  max: 20
+  # NEWS2 shares these tables with NEWS unchanged; only the consciousness scale
+  # (ACVPU), inspired_o2 and the oxygen saturation scale are specific to NEWS2.
+  respiratory_rate: *news_respiratory_rate
+  systolic_bp: *news_systolic_bp
+  heart_rate: *news_heart_rate
+  temperature: *news_temperature
+  avpu: &news2_avpu # ACVPU: NEWS2 added "new confusion" alongside the classic AVPU levels.
+    max_score: 3
+    ranges:
+      - {range: "alert", score: 0}
+      - {range: "confusion", score: 3}
+      - {range: "voice", score: 3}
+      - {range: "pain", score: 3}
+      - {range: "unresponsive", score: 3}
+  inspired_o2: &news2_inspired_o2
+    max_score: 2
+    ranges:
+      - {range: [1, 1], score: 2}
+      - {range: [0, 0], score: 0}
+  oxygen_saturation: &news2_oxygen_saturation_scale1 # Scale 1: everyone except hypercapnic respiratory failure.
+    max_score: 3
+    ranges:
+      - {range: [0.01, 91.99], score: 3}
+      - {range: [92.0, 93.99], score: 2}
+      - {range: [94.0, 95.99], score: 1}
+      - {range: [96.0, 100.0], score: 0}
+
+NEWS2_gcs: # NEWS2 Scale 1 for cohorts charting GCS instead of ACVPU.
+  threshold: 5
+  max: 20
+  respiratory_rate: *news_respiratory_rate
+  systolic_bp: *news_systolic_bp
+  heart_rate: *news_heart_rate
+  temperature: *news_temperature
+  inspired_o2: *news2_inspired_o2
+  oxygen_saturation: *news2_oxygen_saturation_scale1
+  gcs: *news_gcs
+
+NEWS2_scale2: # Scale 2: hypercapnic respiratory failure (e.g. COPD), target saturation 88-92%.
+  threshold: 5
+  max: 20
+  respiratory_rate: *news_respiratory_rate
+  systolic_bp: *news_systolic_bp
+  heart_rate: *news_heart_rate
+  temperature: *news_temperature
+  avpu: *news2_avpu
+  inspired_o2: *news2_inspired_o2
+  oxygen_saturation: &news2_oxygen_saturation_scale2
+    max_score: 3
+    ranges:
+      - {range: [0.01, 83.99], score: 3}
+      - {range: [84.0, 85.99], score: 2}
+      - {range: [86.0, 87.99], score: 1}
+      - {range: [88.0, 92.99], score: 0}
+      - {range: [93.0, 94.99], score: 1}
+      - {range: [95.0, 96.99], score: 2}
+      - {range: [97.0, 100.0], score: 3}
+
+NEWS2_scale2_gcs: # NEWS2 Scale 2 for cohorts charting GCS instead of ACVPU.
+  threshold: 5
+  max: 20
+  respiratory_rate: *news_respiratory_rate
+  systolic_bp: *news_systolic_bp
+  heart_rate: *news_heart_rate
+  temperature: *news_temperature
+  inspired_o2: *news2_inspired_o2
+  oxygen_saturation: *news2_oxygen_saturation_scale2
+  gcs: *news_gcs
+
+qSOFA: # https://www.mdcalc.com/calc/2654/qsofa-quick-sofa-score-sepsis
+  threshold: 1
+  max: 3
+  systolic_bp:
+    max_score: 1
+    ranges:
+      - {range: [1, 100], score: 1}
+      - {range: [101, 999], score: 0}
+  respiratory_rate:
+    max_score: 1
+    ranges:
+      - {range: [1, 21], score: 0}
+      - {range: [22, 999], score: 1}
+  gcs:
+    max_score: 1
+    ranges:
+      - {range: [3,14], score: 1}
+      - {range: [15,16], score: 0}
+
+  
+Worthing: # Duckitt et al.
+  threshold: 3
+  max: 15
+  systolic_bp:
+    max_score: 2
+    ranges:
+      - {range: [1, 99], score: 2}
+      - {range: [100, 999], score: 0}
+  respiratory_rate:
+    max_score: 2
+    ranges:
+      - {range: [1, 19], score: 0}
+      - {range: [20, 21], score: 1}
+      - {range: [22, 999], score: 2}
+  oxygen_saturation:
+    max_score: 3
+    ranges:
+      - {range: [0.01, 91.99], score: 3}
+      - {range: [92.0, 93.99], score: 2}
+      - {range: [94.0, 95.99], score: 1}
+      - {range: [96.0, 100.0], score: 0}
+  temperature:
+    max_score: 3
+    ranges:
+      - {range: [1, 35.29], score: 3}
+      - {range: [35.3, 999], score: 0}
+  heart_rate:
+    max_score: 2
+    ranges:
+      - {range: [1, 101], score: 0}
+      - {range: [102, 999], score: 2}
+  avpu:
+    max_score: 3
+    ranges:
+      - {range: "alert", score: 0}
+      - {range: "voice", score: 3}
+      - {range: "pain", score: 3}
+      - {range: "unresponsive", score: 3}
+
+
+GMEWS: # Harrison et al.
+  threshold: 3
+  max: 12
+  systolic_bp:
+    max_score: 3
+    ranges:
+      - {range: [1, 79], score: 3}
+      - {range: [80, 100], score: 1}
+      - {range: [101, 180], score: 0}
+      - {range: [181, 999], score: 2}
+  heart_rate:
+    max_score: 3
+    ranges:
+      - {range: [1, 39], score: 3}
+      - {range: [40, 49], score: 1}
+      - {range: [50, 120], score: 0}
+      - {range: [121, 140], score: 2}
+      - {range: [141, 999], score: 3}
+  respiratory_rate:
+    max_score: 3
+    ranges:
+      - {range: [1, 4], score: 3}
+      - {range: [5, 30], score: 0}
+      - {range: [31, 40], score: 2}
+      - {range: [41, 999], score: 3}
+  gcs:
+    max_score: 3
+    ranges:
+      - {range: [1,8], score: 3}
+      - {range: [9,11], score: 2}
+      - {range: [12,16], score: 0}
+
+CEWS: # Tarassenko et al.
+  threshold: 4
+  max: 12
+  respiratory_rate:
+    max_score: 3
+    ranges:
+      - {range: [1, 7], score: 3}
+      - {range: [8, 10], score: 2}
+      - {range: [11, 13], score: 1}
+      - {range: [14, 25], score: 0}
+      - {range: [26, 28], score: 1}
+      - {range: [29, 33], score: 2}
+      - {range: [34, 999], score: 3}
+  heart_rate:
+    max_score: 3
+    ranges:
+      - {range: [1, 50], score: 3}
+      - {range: [51, 58], score: 2}
+      - {range: [59, 63], score: 1}
+      - {range: [64, 104], score: 0}
+      - {range: [105, 112], score: 1}
+      - {range: [113, 127], score: 2}
+      - {range: [128, 999], score: 3}
+  systolic_bp:
+    max_score: 3
+    ranges:
+      - {range: [1, 85], score: 3}
+      - {range: [86, 96], score: 2}
+      - {range: [97, 101], score: 1}
+      - {range: [102, 154], score: 0}
+      - {range: [155, 164], score: 1}
+      - {range: [165, 184], score: 2}
+      - {range: [185, 999], score: 3}
+  oxygen_saturation:
+    max_score: 3
+    ranges:
+      - {range: [0.01, 84.99], score: 3}
+      - {range: [85.0, 90.99], score: 2}
+      - {range: [91.0, 93.99], score: 1}
+      - {range: [94.0, 100.0], score: 0}
+
+
+RAPS: # Rhee et al.
+  threshold: 6 # Durantez-Fernandez et al.
+  max: 16
+  heart_rate:
+    max_score: 4
+    ranges:
+      - {range: [180, 999], score: 4}
+      - {range: [140, 179], score: 3}
+      - {range: [110, 139], score: 2}
+      - {range: [70, 109], score: 0}
+      - {range: [55, 69], score: 2}
+      - {range: [40, 54], score: 3}
+      - {range: [1, 39], score: 4}
+  respiratory_rate:
+    max_score: 4
+    ranges:
+      - {range: [50, 999], score: 4}
+      - {range: [35, 49], score: 3}
+      - {range: [25, 34], score: 1}
+      - {range: [12, 24], score: 0}
+      - {range: [10, 11], score: 1}
+      - {range: [6, 9], score: 2}
+      - {range: [1, 5], score: 4}
+  mean_arterial_pressure:
+    max_score: 4
+    ranges:
+      - {range: [1, 49], score: 4}
+      - {range: [50, 69], score: 2}
+      - {range: [70, 109], score: 0}
+      - {range: [110, 129], score: 2}
+      - {range: [130, 159], score: 3}
+      - {range: [160, 999], score: 4}
+  gcs:
+    max_score: 4
+    ranges:
+      - {range: [1,4], score: 4}
+      - {range: [5,7], score: 3}
+      - {range: [8,10], score: 2}
+      - {range: [11,13], score: 1}
+      - {range: [14,16], score: 0}
+
+
+SEWS: # Paterson et al.
+  threshold: 4
+  max: 18
+  respiratory_rate:
+    max_score: 3
+    ranges:
+      - {range: [36, 999], score: 3}
+      - {range: [31, 35], score: 2}
+      - {range: [21, 30], score: 1}
+      - {range: [9, 20], score: 0}
+      - {range: [1, 8], score: 3}
+  oxygen_saturation:
+    max_score: 3
+    ranges:
+      - {range: [0.01, 84.99], score: 3}
+      - {range: [85.0, 89.99], score: 2}
+      - {range: [90.0, 92.99], score: 1}
+      - {range: [93.0, 100.0], score: 0}
+  temperature:
+    max_score: 3
+    ranges:
+      - {range: [39, 999], score: 2}
+      - {range: [38, 38.9], score: 1}
+      - {range: [36, 37.9], score: 0}
+      - {range: [35, 35.9], score: 1}
+      - {range: [34, 34.9], score: 2}
+      - {range: [1, 33.9], score: 3}
+  systolic_bp:
+    max_score: 3
+    ranges:
+      - {range: [200, 999], score: 2}
+      - {range: [100, 199], score: 0}
+      - {range: [80, 99], score: 1}
+      - {range: [70, 79], score: 2}
+      - {range: [1, 69], score: 3}
+  heart_rate:
+    max_score: 3
+    ranges:
+      - {range: [130, 999], score: 3}
+      - {range: [110, 129], score: 2}
+      - {range: [100, 109], score: 1}
+      - {range: [50, 99], score: 0}
+      - {range: [40, 49], score: 1}
+      - {range: [30, 39], score: 2}
+      - {range: [1, 29], score: 3}
+  avpu:
+    max_score: 3
+    ranges:
+      - {range: "alert", score: 0}
+      - {range: "voice", score: 1}
+      - {range: "pain", score: 2}
+      - {range: "unresponsive", score: 3}

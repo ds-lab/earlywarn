@@ -1,0 +1,11 @@
+BP: # Example of a custom ruleset for blood pressure
+  threshold: 5
+  max: 3
+  sbp:
+    max_score: 3
+    ranges:
+      - {range: [1, 70], score: 3}
+      - {range: [71, 80], score: 2}
+      - {range: [81, 100], score: 1}
+      - {range: [101, 199], score: 0}
+      - {range: [200, 999], score: 2}

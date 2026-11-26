@@ -1,0 +1,41 @@
+[project]
+name = "earlywarn"
+version = "0.4.0"
+description = "Computing clinical early warning scores (e.g. NEWS) on time‐series vital sign data"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.2.6",
+    "pandas>=2.2.3",
+    "polars>=1.30.0",
+    "scikit-learn>=1.5.0",
+    "pyarrow>=20.0.0",
+    "pyyaml>=6.0.2",
+    "rich>=14.0.0",
+]
+
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"
+explicit = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["earlywarn*",]
+exclude = ["custom_rulesets", "custom_rulesets.*", "examples", "tests"]
+
+[tool.setuptools.package-data]
+"earlywarn.rulesets" = ["*.yaml"] 
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29.5",
+    "pytest>=9.1.1",
+]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"

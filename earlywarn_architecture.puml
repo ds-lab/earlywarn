@@ -1,0 +1,155 @@
+@startuml earlywarn_architecture
+
+!theme plain
+
+package "earlywarn" {
+
+    package "preprocessing" as PRE{
+        class "validation" {
+            --
+            + validate_input_data(df, ruleset_name, ruleset_definition, strict, aliases)
+            + _rename_aliases(df, aliases)
+            + _check_column_names(df, ruleset_name, ruleset_definition, strict, aliases)
+            + rich_warning(msg)
+            --
+            Constants:
+            + NUMERIC_FIELDS: set
+            + STRING_FIELDS: set
+            + BOOLEAN_FIELDS: set
+            + NUMERIC_DTYPES: set
+        }
+        
+        class "imputation" {
+            + forward_fill(df)
+            + mean_fill(df)
+            + impute(df, strategy)
+        }
+    }
+    
+    package "scoring" as SCORE{
+        class "batch_score" {
+            + score(df, ruleset_name, normalize, strict, aliases, ...)
+            + _get_parameter_score(value, ruleset_col_def)
+            + _score_batch(arr, ruleset_col_def)
+            + _sum_with_nan(row)
+            + _normalize_row(scores, ruleset_col_defs)
+            + _normalize_batch(arr, ruleset_col_defs)
+        }
+        note left of batch_score : "Main scoring entry point\nfor batch processing"
+
+        
+        class "EWSScorer" {
+            - ruleset_name: str
+            - custom_ruleset_path: Path
+            - strict: bool
+            - aliases: dict
+            - imputation_strategy: str
+            - normalize: bool
+            - last_valid_values: dict
+            --
+            + __init__(ruleset_name, custom_ruleset_path, strict, ...)
+            + score(df, ruleset_name, custom_ruleset_path)
+            + score_row(row, ruleset_name, custom_ruleset_path)
+            + _impute_missing_values(row)
+        }
+        note left of EWSScorer : "Stateful scorer for\nstreaming/row-by-row"
+        
+        class "utils" {
+            + _rename_back_aliases(data, aliases)
+            + _rename_back_aliases_dict(data, aliases)
+            + _rename_back_aliases_df(df, aliases)
+        }
+    }
+    
+    package "rulesets" as RULE {
+        class "config_loader" {
+            + _load_ruleset_config(ruleset_name, ruleset_path)
+            + _validate_ruleset_structure(cfg)
+        }
+        
+        class "Ruleset" {
+            - name: str
+            - config: Dict[str, Any]
+            --
+            + __init__(name, config)
+            + __str__()
+            + __repr__()
+            + get_parameters()
+            + get_alias_template()
+        }
+        
+        class "preset rulesets" {
+            + get_ruleset(name)
+            + rich_warning(msg)
+            --
+            + NEWS: Ruleset
+            + MEWS: Ruleset  
+            + ViEWS: Ruleset
+            + qSOFA: Ruleset
+            + SEWS: Ruleset
+            + CEWS: Ruleset
+            + GMEWS: Ruleset
+            + RAPS: Ruleset
+            + Worthing: Ruleset
+        }
+        class thresholds {
+        }
+        note left of  earlywarn.RULE.thresholds : "Clinical scoring rules\nfor various EWS systems"
+    }
+    
+    package "features" as FEAT{
+        class "features" {
+            + rolling_features(df, id_col, clock_col, cols, rolling_window_size, ...)
+            + rolling_area_under_the_curve(df, id_col, clock_col, cols, ...)
+            + calculate_recovery_times(df, id_col, clock_col, cols, risk_threshold)
+            + _generate_id_col(df, id_col, id_value)
+            + _generate_clock_no_col(df, id_col, clock_col)
+            --
+            Features generated:
+            - Rolling statistics (mean, std, var, min, max)
+            - Exponentially weighted means
+            - Null counts and rates
+            - Threshold analysis
+            - Trend detection
+            - Coefficient of variation
+            - Mean crossings
+            - Recovery times
+            - Area under curve
+        }
+    }
+    
+    
+    
+    class "params" {
+        + EXAMPLES: class
+        --
+        Test datasets:
+        + BASIC_DF: pl.DataFrame
+        + MISSING_VALUES_DF: pl.DataFrame
+        + ALIASES_DF: pl.DataFrame
+        + OUT_OF_ORDER_DF: pl.DataFrame
+        + DUPLICATE_TIMESTAMPS_DF: pl.DataFrame
+        + EXTREME_VALUES_DF: pl.DataFrame
+    }
+}
+
+earlywarn.PRE   -[hidden]-> earlywarn.SCORE
+earlywarn.SCORE -[hidden]-> earlywarn.RULE
+
+' Relationships
+batch_score --> config_loader
+batch_score --> validation : validates input
+batch_score --> imputation
+batch_score --> utils : column renaming
+
+EWSScorer --> batch_score : delegates scoring
+EWSScorer --> config_loader
+EWSScorer --> imputation
+
+config_loader --> earlywarn.RULE.thresholds : reads
+earlywarn.RULE.Ruleset -->  earlywarn.RULE.config_loader : uses
+
+
+
+
+@enduml

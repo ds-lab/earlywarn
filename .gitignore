@@ -1,0 +1,23 @@
+# Environment
+.devcontainer/
+.venv/
+.env
+
+# Python caches and build artifacts
+__pycache__/
+**/__pycache__/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+dist/
+build/
+*.egg-info/
+
+# OS files
+.DS_Store
+
+# Project data and local outputs
+/data
+clickhouse/
+readme_code.py
